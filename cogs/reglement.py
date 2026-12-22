@@ -65,7 +65,7 @@ class ReglesCogs(commands.Cog):
         else:
             await ctx.reply('pas le bon salon, je suis pas content !!!!!!!! tu remplis ma console d\'erreurs ;-;')# j'arrive pas a le mettre en ephemere x)
 
-    @commands.command(name="reglesia")
+    @commands.command(name="reglesia") #2eme embed
     async def reglesia(self,ctx):
         channel = ctx.channel.id
         if channel == 1536991563350278156 or 1579535368284405942:
@@ -107,7 +107,7 @@ class ReglesCogs(commands.Cog):
         else:
          await ctx.reply('pas le bon salon, je suis pas content !!!!!!!! tu remplis ma console d\'erreurs ;-;')
 
-    @commands.command(name="reglesmodo")
+    @commands.command(name="reglesmodo")#3eme embed
     async def reglesmodo(self,ctx):
         channel = ctx.channel.id
         if channel == 1536991563350278156 or 1579535368284405942:
@@ -148,7 +148,7 @@ class ReglesCogs(commands.Cog):
             }
         ]
         
-         IS_COMPONENTS_V2 = 1 << 15  # 32768
+         IS_COMPONENTS_V2 = 1 << 15  
          await self.bot.http.send_message(
             ctx.channel.id,
             params=discord.http.MultipartParameters(
@@ -159,7 +159,7 @@ class ReglesCogs(commands.Cog):
         )
         else:
          await ctx.reply('pas le bon salon, je suis pas content !!!!!!!! tu remplis ma console d\'erreurs ;-;')
-    @commands.command(name="onboarding")
+    @commands.command(name="onboarding")# le onboarding
     async def onboarding(self,ctx):
         channel= ctx.channel.id
         if channel == 1536991563350278156 or 1579535368284405942:
@@ -305,7 +305,7 @@ class ReglesCogs(commands.Cog):
 
         else:
          await ctx.reply('pas le bon salon, je suis pas content !!!!!!!! tu remplis ma console d\'erreurs ;-;')
-    # callback du bouton de la notif : teaser
+    # callback des boutons
 
     @commands.Cog.listener()
     async def on_interaction(self,interaction: discord.Interaction):
