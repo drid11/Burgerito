@@ -1,6 +1,7 @@
 
 from discord.ext import commands
 import discord
+from discord.ui import Button,View
 #on definit la/le cog mais pfff là j'en ai marre (fixez mon créateur svp)
 class TicketsCogs(commands.Cog):
     def __init__(self, bot):
@@ -9,6 +10,8 @@ class TicketsCogs(commands.Cog):
 
     @commands.command(name="tickets")
     async def tickets(self,ctx):
+        GUILD = self.bot.get_guild(1579460792619761717)
+        logs = self.bot.get_channel(1581368970429075668)
         class Menu(discord.ui.Select):
             def __init__(self):
                 options = [
@@ -41,29 +44,27 @@ class TicketsCogs(commands.Cog):
                 super().__init__(placeholder="raison de ton ticket", min_values=1, max_values=1, options=options)
 
             async def callback(self, interaction: discord.Interaction):
-                GUILD = self.bot.get_guild(1579460792619761717)
+
 
                 await interaction.response.send_message('ticket ouvert', ephemeral=True)
-                mm = interaction.user
+                member = interaction.user
+                
 
-                member = interaction.user.display_name
+
 
                 overwrites = {GUILD.default_role: discord.PermissionOverwrite(view_channel=False)}
 
                 channel = await GUILD.create_text_channel(f'ticket de {member}', overwrites=overwrites)
-                await channel.send(f"ouverture du salon de recrutement <@{interaction.user.id}> <@{applicant.id}>")
-                perms = channel.overwrites_for(mm)
+                await channel.send(f"ticket ouvert pour la raison:{self.values[0]}  venant de l'utilisateur: <@{interaction.user.id}>")
+                perms = channel.overwrites_for(member)
                 perms.send_messages = True
                 perms.view_channel = True
-                await channel.set_permissions(mm, overwrite=perms)
-                overwrites = {GUILD.default_role: discord.PermissionOverwrite(view_channel=False)}
+                await channel.set_permissions(member, overwrite=perms)
+                
 
-                channel = await GUILD.create_text_channel(f'recrutement de {member}', overwrites=overwrites)
-                await channel.send(f"ouverture du salon de recrutement <@{interaction.user.id}> <@{applicant.id}>")
-                perms = channel.overwrites_for(mm)
-                perms.send_messages = True
-                perms.view_channel = True
-                await channel.set_permissions(mm, overwrite=perms)
+                
+                await logs.send(f"le membre {member} a ouvert un ticket pour la raison suivante: {self.values[0]} ")
+
 
         class MenuView(discord.ui.View):
          def __init__(self):
