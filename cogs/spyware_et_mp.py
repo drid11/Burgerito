@@ -113,7 +113,7 @@ class SpywareCogs(commands.Cog):
 
     @commands.Cog.listener()
     async def on_message(self,message):
-            if message.author == self.bot.user:
+            if message.author != self.bot.user:
              class Reponse(discord.ui.Modal, title="Répondre au membre"):
                 contenu = discord.ui.TextInput(
                     label="Contenu du message",
@@ -122,32 +122,35 @@ class SpywareCogs(commands.Cog):
 
                 async def on_submit(self, interaction: discord.Interaction):
                     await author.send(self.contenu)
+                    await interaction.response.send_message(f"vous avez envoyé ```{self.contenu}``` a {author.mention}")
 
              if message.guild is None:
 
-                reponse_btn= Button(label='lui répondre', style=discord.ButtonStyle.primary)
-                timestamp = int(time.time())
 
-                content=message.content
-                author = message.author
-                logs = message.guild.get_channel(1581368970429075668)
+                 reponse_btn= Button(label='lui répondre', style=discord.ButtonStyle.primary)
+                 timestamp = int(time.time())
 
-                async def btn_reponse_callback (interaction):
-                    await interaction.response.send_modal(Reponse)
+                 content=message.content
+                 author = message.author
+                 logs = self.bot.get_channel(1581368970429075668)
+
+                 async def btn_reponse_callback (interaction):
+                    await interaction.response.send_modal(Reponse())
 
 
 
-                embed=discord.Embed(
+
+                 embed=discord.Embed(
                     title=f"le membre {author} a Dm burgerito",
-                    description=f"il nous a envoyé ceci : ```{content}```,<t:{timestamp}:R>,vous pouvez lui répondre ou ignorer son mp",
+                    description=f"il nous a envoyé ceci : ```{content}```<t:{timestamp}:R>,vous pouvez lui répondre ou ignorer son mp",
                     colour= 0x5539CC
                 )
-                embed.set_author(name="message privé au bot",
+                 embed.set_author(name="message privé au bot",
                                  icon_url="https://cdn.discordapp.com/attachments/1536991563350278156/1586430399033385001/491418-red-envelope.gif?ex=6b3145f1&is=6b2ff471&hm=6de1d7261dfc6883ae4c84a7630500ef5e36ce0beb9d703f55fecb1791b1bf64&")
-                reponse_btn.callback= btn_reponse_callback
-                view= View()
-                view.add_item(reponse_btn)
-                await logs.send(embed=embed,view=view)
+                 reponse_btn.callback= btn_reponse_callback
+                 view= View()
+                 view.add_item(reponse_btn)
+                 await logs.send(embed=embed,view=view)
 
 
 
